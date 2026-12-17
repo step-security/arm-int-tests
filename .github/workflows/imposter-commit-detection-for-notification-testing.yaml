@@ -1,0 +1,16 @@
+name: Imposter Commit Detection
+on:
+  workflow_dispatch:
+
+jobs:
+  imposter-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: prateek-stepsecurity/harden-runner@int
+        with:
+          egress-policy: audit
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - uses: step-security/dummy-compromised-action@v1
+
